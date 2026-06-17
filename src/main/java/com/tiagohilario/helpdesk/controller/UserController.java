@@ -12,10 +12,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tiagohilario.helpdesk.dto.UserRequestDto;
+import com.tiagohilario.helpdesk.dto.UserResponseDto;
 import com.tiagohilario.helpdesk.entity.UserEntity;		
 import com.tiagohilario.helpdesk.service.UserService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 
 @RestController
 public class UserController {
@@ -25,22 +28,21 @@ public class UserController {
 	
 	@Operation(summary = "Adiciona usuário")
 	@PostMapping("/users")
-	public UserEntity criar(@RequestBody UserEntity user ) {
-		return userService.criar(user);
+	public ResponseEntity<UserResponseDto> criar(@Valid @RequestBody UserRequestDto userRequestDto ) {
+		return ResponseEntity.ok(userService.criar(userRequestDto));
 	}
 	
 	@Operation(summary = "Lista todos os usuários")
 	@GetMapping("/users")
-	public List<UserEntity> listaUsuarios(){
+	public List<UserResponseDto> listaUsuarios(){
 		return userService.listaUsers();
 	}
 	
 	@Operation(summary = "Lista todos os usuários por id")
 	@GetMapping("/users/{id}") 
-	public ResponseEntity<UserEntity> consultaId(@PathVariable Long id){
-		return userService.buscarId(id)
-				.map(ResponseEntity::ok)
-				.orElse(ResponseEntity.notFound().build());
+	public ResponseEntity<UserResponseDto> consultaId(@PathVariable Long id){
+		return ResponseEntity.ok(userService.buscarId(id));
+				
 	}
 	
 	@Operation(summary = "Atualiza usuário")
