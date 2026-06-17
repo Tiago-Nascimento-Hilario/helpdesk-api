@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.tiagohilario.helpdesk.dto.UserRequestDto;
 import com.tiagohilario.helpdesk.dto.UserResponseDto;
 import com.tiagohilario.helpdesk.entity.UserEntity;
+import com.tiagohilario.helpdesk.exception.ResourceNotFoundException;
 import com.tiagohilario.helpdesk.repository.UserRepository;
 
 @Service
@@ -46,7 +47,7 @@ public class UserService {
 	}
 	
 	public UserResponseDto buscarId(Long id){
-		UserEntity userEntity = userRepository.findById(id).orElseThrow(() -> new RuntimeException( "Usuário nã encontrado"  + id));
+		UserEntity userEntity = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException( "Usuário nã encontrado"  + id));
 		return new UserResponseDto(
 				userEntity.getId(),
 				userEntity.getNome(),
@@ -54,7 +55,7 @@ public class UserService {
 	}
 	
 	public UserEntity atualiza(Long id, UserEntity user){
-		UserEntity userExistente = userRepository.findById(id).orElseThrow(()-> new RuntimeException("Usuário não encontrado com a ID: " + id));
+		UserEntity userExistente = userRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Usuário não encontrado com a ID: " + id));
 		userExistente.setNome(user.getNome());
 		userExistente.setEmail(user.getEmail());
 		userExistente.setSenha(bCryptPasswordEncoder.encode(user.getSenha()));
@@ -63,7 +64,7 @@ public class UserService {
 	}
 	
 	public void excluir(Long id) {
-		UserEntity userExcluir = userRepository.findById(id).orElseThrow(()-> new RuntimeException("Usuário não encontrado com a ID: " + id));
+		UserEntity userExcluir = userRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Usuário não encontrado com a ID: " + id));
 		userRepository.delete(userExcluir);
 	}
 	
